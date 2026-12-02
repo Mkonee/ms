@@ -1,0 +1,76 @@
+name: Release Windows x64
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version (e.g. 1.0.0)'
+        required: true
+        default: '1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Resolve version
+        id: version
+        shell: pwsh
+        run: |
+          if ("${{ github.event_name }}" -eq "workflow_dispatch") {
+            $ver = "${{ inputs.version }}" -replace '^v', ''
+          } else {
+            $ver = "${{ github.ref_name }}" -replace '^v', ''
+          }
+          "APP_VERSION=$ver" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "app_version=$ver" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+
+      - name: Restore dependencies
+        run: dotnet restore StadiaControllerAdvanced.sln
+
+      - name: Build solution (Release x64)
+        run: dotnet build StadiaControllerAdvanced.sln -c Release -p:Platform=x64 --no-restore
+
+      - name: Run xUnit tests (Release)
+        run: dotnet test StadiaControllerAdvanced.sln -c Release --no-restore --verbosity normal
+
+      - name: Publish and package Windows x64 artifacts
+        shell: pwsh
+        run: .\scripts\Publish.ps1 -Version "${{ env.APP_VERSION }}" -SkipTests
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: stadia-controller-advanced-v${{ env.APP_VERSION }}-win-x64
+          path: |
+            artifacts/release/*.exe
+            artifacts/release/*.zip
+            artifacts/release/SHA256SUMS.txt
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Stadia Controller Advanced v${{ env.APP_VERSION }}
+          body_path: RELEASE-NOTES.md
+          draft: false
+          prerelease: false
+          files: |
+            artifacts/release/*.exe
+            artifacts/release/*.zip
+            artifacts/release/SHA256SUMS.txt

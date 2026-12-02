@@ -60,8 +60,11 @@ public static class ServiceCollectionExtensions
 
         // Orchestration & Platform Services
         services.AddSingleton<IInputSelectionService, InputSelectionService>();
-        services.AddSingleton<IProfileManager, ProfileManager>();
-        services.AddSingleton<IApplicationSettingsService, ApplicationSettingsService>();
+        services.AddSingleton<IProfileManager>(sp => new ProfileManager(
+            sp.GetRequiredService<MappingValidator>(),
+            sp.GetRequiredService<ILogger<ProfileManager>>()));
+        services.AddSingleton<IApplicationSettingsService>(sp => new ApplicationSettingsService(
+            sp.GetRequiredService<ILogger<ApplicationSettingsService>>()));
         services.AddSingleton<IDriverManager, DriverManager>();
         services.AddSingleton<IHidHideService, HidHideService>();
         services.AddSingleton<IDiagnosticsService, DiagnosticsService>();

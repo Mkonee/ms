@@ -39,13 +39,13 @@
                                         <TextBlock Text="{Binding ProductName}" FontWeight="SemiBold" />
                                         <TextBlock FontFamily="Consolas" FontSize="11.5" Style="{StaticResource MutedTextStyle}">
                                             <Run Text="Type: " />
-                                            <Run Text="{Binding ControllerType}" />
+                                            <Run Text="{Binding ControllerType, Mode=OneWay}" />
                                             <Run Text=" | Transport: " />
-                                            <Run Text="{Binding Transport}" />
+                                            <Run Text="{Binding Transport, Mode=OneWay}" />
                                             <Run Text=" | InLen: " />
-                                            <Run Text="{Binding InputReportByteLength}" />
+                                            <Run Text="{Binding InputReportByteLength, Mode=OneWay}" />
                                             <Run Text=" | OutLen: " />
-                                            <Run Text="{Binding OutputReportByteLength}" />
+                                            <Run Text="{Binding OutputReportByteLength, Mode=OneWay}" />
                                         </TextBlock>
                                         <TextBlock Text="{Binding InstanceId}" FontFamily="Consolas" FontSize="11" Style="{StaticResource MutedTextStyle}" />
                                     </StackPanel>

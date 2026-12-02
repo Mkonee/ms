@@ -118,17 +118,17 @@
                     <TextBlock Text="{Binding VirtualButtonsText, StringFormat='Mapped Buttons: {0}'}" FontFamily="Consolas" FontSize="12" />
                     <TextBlock FontFamily="Consolas" FontSize="12" Margin="0,4,0,0">
                         <Run Text="Left Stick: (" />
-                        <Run Text="{Binding VirtualLeftStickX, StringFormat=F2}" />
+                        <Run Text="{Binding VirtualLeftStickX, Mode=OneWay, StringFormat=F2}" />
                         <Run Text=", " />
-                        <Run Text="{Binding VirtualLeftStickY, StringFormat=F2}" />
+                        <Run Text="{Binding VirtualLeftStickY, Mode=OneWay, StringFormat=F2}" />
                         <Run Text=") | Right Stick: (" />
-                        <Run Text="{Binding VirtualRightStickX, StringFormat=F2}" />
+                        <Run Text="{Binding VirtualRightStickX, Mode=OneWay, StringFormat=F2}" />
                         <Run Text=", " />
-                        <Run Text="{Binding VirtualRightStickY, StringFormat=F2}" />
+                        <Run Text="{Binding VirtualRightStickY, Mode=OneWay, StringFormat=F2}" />
                         <Run Text=") | Triggers: " />
-                        <Run Text="{Binding VirtualLeftTrigger, StringFormat=F2}" />
+                        <Run Text="{Binding VirtualLeftTrigger, Mode=OneWay, StringFormat=F2}" />
                         <Run Text=" / " />
-                        <Run Text="{Binding VirtualRightTrigger, StringFormat=F2}" />
+                        <Run Text="{Binding VirtualRightTrigger, Mode=OneWay, StringFormat=F2}" />
                     </TextBlock>
                 </StackPanel>
             </Border>

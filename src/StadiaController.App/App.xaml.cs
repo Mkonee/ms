@@ -43,13 +43,23 @@ public partial class App : Application
 
             var profileManager = _host.Services.GetRequiredService<IProfileManager>();
             await profileManager.LoadAllAsync();
+            var startupProfileId = !string.IsNullOrWhiteSpace(settings.DefaultProfileId)
+                ? settings.DefaultProfileId
+                : settings.ActiveProfileId;
             try
             {
-                await profileManager.SetActiveProfileAsync(settings.ActiveProfileId);
+                await profileManager.SetActiveProfileAsync(startupProfileId);
             }
             catch
             {
-                await profileManager.SetActiveProfileAsync("default");
+                try
+                {
+                    await profileManager.SetActiveProfileAsync(settings.ActiveProfileId);
+                }
+                catch
+                {
+                    await profileManager.SetActiveProfileAsync("default");
+                }
             }
 
             var selection = _host.Services.GetRequiredService<IInputSelectionService>();

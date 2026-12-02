@@ -20,12 +20,16 @@ public enum AppPage
 public sealed partial class MainViewModel : ObservableObject, IDisposable
 {
     private readonly IControllerManager _controllerManager;
+    private readonly IProfileManager _profileManager;
+    private readonly IApplicationSettingsService _settingsService;
     private readonly DispatcherTimer _uiRefreshTimer;
     private long _reportCounter;
     private bool _disposed;
 
     public MainViewModel(
         IControllerManager controllerManager,
+        IProfileManager profileManager,
+        IApplicationSettingsService settingsService,
         DashboardViewModel dashboard,
         ControllerTesterViewModel tester,
         MappingViewModel mapping,
@@ -35,6 +39,8 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         DiagnosticsViewModel diagnostics)
     {
         _controllerManager = controllerManager;
+        _profileManager = profileManager;
+        _settingsService = settingsService;
         Dashboard = dashboard;
         Tester = tester;
         Mapping = mapping;
@@ -86,8 +92,14 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             case AppPage.Dashboard:
                 await Dashboard.RefreshStatusCommand.ExecuteAsync(null);
                 break;
+            case AppPage.Mapping:
+                Mapping.LoadFromProfile(_profileManager.ActiveProfile);
+                break;
             case AppPage.Profiles:
                 await Profiles.LoadProfilesCommand.ExecuteAsync(null);
+                break;
+            case AppPage.Settings:
+                Settings.LoadFromSettings(_settingsService.Current);
                 break;
             case AppPage.DriverManager:
                 await DriverManager.RefreshAllCommand.ExecuteAsync(null);

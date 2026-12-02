@@ -37,6 +37,7 @@ public sealed class ProfileManager : IProfileManager
         try
         {
             Directory.CreateDirectory(_profilesDirectory);
+            await SeedBundledProfilesAsync(cancellationToken).ConfigureAwait(false);
             var profiles = new List<ControllerProfile>();
 
             foreach (var file in Directory.EnumerateFiles(_profilesDirectory, "*.json"))
@@ -224,6 +225,66 @@ public sealed class ProfileManager : IProfileManager
         }
 
         return profile;
+    }
+
+    private async Task SeedBundledProfilesAsync(CancellationToken cancellationToken)
+    {
+        var bundledDir = Path.Combine(AppContext.BaseDirectory, "profiles");
+        if (Directory.Exists(bundledDir))
+        {
+            foreach (var sourceFile in Directory.EnumerateFiles(bundledDir, "*.json"))
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                try
+                {
+                    var loaded = await AtomicJsonFileStore.ReadAsync<ControllerProfile>(sourceFile, cancellationToken)
+                        .ConfigureAwait(false);
+                    if (loaded is null || string.IsNullOrWhiteSpace(loaded.Id))
+                    {
+                        continue;
+                    }
+
+                    var migrated = MigrateSchemaIfNeeded(loaded);
+                    if (!_validator.Validate(migrated).IsValid)
+                    {
+                        continue;
+                    }
+
+                    var targetPath = GetProfilePath(migrated.Id);
+                    if (!File.Exists(targetPath))
+                    {
+                        await AtomicJsonFileStore.WriteAtomicAsync(targetPath, migrated, cancellationToken)
+                            .ConfigureAwait(false);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogWarning(ex, "Skipped seeding bundled profile '{FilePath}'.", sourceFile);
+                }
+            }
+        }
+
+        // Guarantee both starter presets exist even if standalone single-file exe is launched without adjacent profiles/
+        var defaultXboxPath = GetProfilePath("default");
+        if (!File.Exists(defaultXboxPath))
+        {
+            await AtomicJsonFileStore.WriteAtomicAsync(defaultXboxPath, ControllerProfile.CreateDefault(), cancellationToken)
+                .ConfigureAwait(false);
+        }
+
+        var defaultDs4Path = GetProfilePath("default_ds4");
+        if (!File.Exists(defaultDs4Path))
+        {
+            var ds4Preset = ControllerProfile.CreateDefault() with
+            {
+                Id = "default_ds4",
+                Name = "Default DualShock 4 Mapping",
+                Description = "Maps physical input to a virtual DualShock 4 target (unsupported touchpad/motion fields stay neutral).",
+                TargetOutput = Core.Enums.VirtualControllerType.DualShock4
+            };
+            await AtomicJsonFileStore.WriteAtomicAsync(defaultDs4Path, ds4Preset, cancellationToken)
+                .ConfigureAwait(false);
+        }
     }
 
     private string GetProfilePath(string profileId)
