@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "default",
+  "name": "Default Xbox 360 Mapping",
+  "description": "Standard 1:1 mapping from Stadia or DualShock 4 to a virtual Xbox 360 controller.",
+  "targetOutput": "Xbox360",
+  "buttonMappings": {
+    "South": "South",
+    "East": "East",
+    "West": "West",
+    "North": "North",
+    "LeftShoulder": "LeftShoulder",
+    "RightShoulder": "RightShoulder",
+    "LeftThumb": "LeftThumb",
+    "RightThumb": "RightThumb",
+    "Back": "Back",
+    "Start": "Start",
+    "Guide": "Guide",
+    "DpadUp": "DpadUp",
+    "DpadDown": "DpadDown",
+    "DpadLeft": "DpadLeft",
+    "DpadRight": "DpadRight"
+  },
+  "leftStick": {
+    "deadZoneShape": "Radial",
+    "innerDeadZone": 0.08,
+    "outerDeadZone": 0.98,
+    "antiDeadZone": 0.0,
+    "sensitivity": 1.0,
+    "curve": "Linear",
+    "invertX": false,
+    "invertY": false
+  },
+  "rightStick": {
+    "deadZoneShape": "Radial",
+    "innerDeadZone": 0.08,
+    "outerDeadZone": 0.98,
+    "antiDeadZone": 0.0,
+    "sensitivity": 1.0,
+    "curve": "Linear",
+    "invertX": false,
+    "invertY": false
+  },
+  "leftTrigger": {
+    "deadZone": 0.02,
+    "maxThreshold": 1.0,
+    "sensitivity": 1.0,
+    "curve": "Linear",
+    "hairTrigger": false
+  },
+  "rightTrigger": {
+    "deadZone": 0.02,
+    "maxThreshold": 1.0,
+    "sensitivity": 1.0,
+    "curve": "Linear",
+    "hairTrigger": false
+  },
+  "specialBindings": []
+}

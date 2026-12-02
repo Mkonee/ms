@@ -1,0 +1,114 @@
+<UserControl x:Class="StadiaController.App.Views.MappingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <DockPanel Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="Mapping Editor" FontSize="24" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding ProfileName, StringFormat='Editing profile: {0}'}"
+                               Style="{StaticResource MutedTextStyle}" Margin="0,4,0,0" />
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="Reset Defaults" Command="{Binding ResetToDefaultsCommand}" Margin="0,0,8,0" />
+                    <Button Content="Apply &amp; Save" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding ApplyAndSaveCommand}" />
+                </StackPanel>
+            </DockPanel>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.1*" />
+                    <ColumnDefinition Width="1*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Button & D-Pad Remapping -->
+                <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}" Margin="0,0,8,0">
+                    <StackPanel>
+                        <TextBlock Text="Button &amp; D-Pad Mappings" Style="{StaticResource SectionTitleStyle}" />
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <TextBlock Text="Target Output:" VerticalAlignment="Center" Margin="0,0,8,0" />
+                            <ComboBox Width="160" ItemsSource="{Binding OutputTypes}" SelectedItem="{Binding TargetOutput}" />
+                        </StackPanel>
+
+                        <ItemsControl ItemsSource="{Binding ButtonRows}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,0,0,6">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="150" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{Binding Source}" VerticalAlignment="Center" FontFamily="Consolas" />
+                                        <ComboBox Grid.Column="1"
+                                                  ItemsSource="{Binding DataContext.TargetButtonChoices, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                  SelectedItem="{Binding Target}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!-- Stick & Trigger Tuning -->
+                <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                    <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Left Stick Processing" Style="{StaticResource SectionTitleStyle}" />
+                            <ComboBox ItemsSource="{Binding DeadZoneShapes}" SelectedItem="{Binding LeftDeadZoneShape}" Margin="0,0,0,8" />
+                            <ComboBox ItemsSource="{Binding ResponseCurves}" SelectedItem="{Binding LeftCurve}" Margin="0,0,0,8" />
+                            <TextBlock Text="{Binding LeftInnerDeadZone, StringFormat='Inner Dead-Zone: {0:F2}'}" />
+                            <Slider Minimum="0" Maximum="0.5" TickFrequency="0.01" Value="{Binding LeftInnerDeadZone}" Margin="0,0,0,6" />
+                            <TextBlock Text="{Binding LeftOuterDeadZone, StringFormat='Outer Dead-Zone: {0:F2}'}" />
+                            <Slider Minimum="0.5" Maximum="1.0" TickFrequency="0.01" Value="{Binding LeftOuterDeadZone}" Margin="0,0,0,6" />
+                            <TextBlock Text="{Binding LeftSensitivity, StringFormat='Sensitivity: {0:F2}'}" />
+                            <Slider Minimum="0.2" Maximum="3.0" TickFrequency="0.05" Value="{Binding LeftSensitivity}" Margin="0,0,0,6" />
+                            <StackPanel Orientation="Horizontal">
+                                <CheckBox Content="Invert X" IsChecked="{Binding LeftInvertX}" Margin="0,0,16,0" />
+                                <CheckBox Content="Invert Y" IsChecked="{Binding LeftInvertY}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Right Stick Processing" Style="{StaticResource SectionTitleStyle}" />
+                            <ComboBox ItemsSource="{Binding DeadZoneShapes}" SelectedItem="{Binding RightDeadZoneShape}" Margin="0,0,0,8" />
+                            <ComboBox ItemsSource="{Binding ResponseCurves}" SelectedItem="{Binding RightCurve}" Margin="0,0,0,8" />
+                            <TextBlock Text="{Binding RightInnerDeadZone, StringFormat='Inner Dead-Zone: {0:F2}'}" />
+                            <Slider Minimum="0" Maximum="0.5" TickFrequency="0.01" Value="{Binding RightInnerDeadZone}" Margin="0,0,0,6" />
+                            <TextBlock Text="{Binding RightOuterDeadZone, StringFormat='Outer Dead-Zone: {0:F2}'}" />
+                            <Slider Minimum="0.5" Maximum="1.0" TickFrequency="0.01" Value="{Binding RightOuterDeadZone}" Margin="0,0,0,6" />
+                            <TextBlock Text="{Binding RightSensitivity, StringFormat='Sensitivity: {0:F2}'}" />
+                            <Slider Minimum="0.2" Maximum="3.0" TickFrequency="0.05" Value="{Binding RightSensitivity}" Margin="0,0,0,6" />
+                            <StackPanel Orientation="Horizontal">
+                                <CheckBox Content="Invert X" IsChecked="{Binding RightInvertX}" Margin="0,0,16,0" />
+                                <CheckBox Content="Invert Y" IsChecked="{Binding RightInvertY}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource CardBorderStyle}">
+                        <StackPanel>
+                            <TextBlock Text="Triggers (LT / RT)" Style="{StaticResource SectionTitleStyle}" />
+                            <TextBlock Text="{Binding LeftTriggerDeadZone, StringFormat='L2 Dead-Zone: {0:F2}'}" />
+                            <Slider Minimum="0" Maximum="0.5" Value="{Binding LeftTriggerDeadZone}" Margin="0,0,0,6" />
+                            <CheckBox Content="L2 Hair Trigger" IsChecked="{Binding LeftTriggerHair}" Margin="0,0,0,8" />
+                            <TextBlock Text="{Binding RightTriggerDeadZone, StringFormat='R2 Dead-Zone: {0:F2}'}" />
+                            <Slider Minimum="0" Maximum="0.5" Value="{Binding RightTriggerDeadZone}" Margin="0,0,0,6" />
+                            <CheckBox Content="R2 Hair Trigger" IsChecked="{Binding RightTriggerHair}" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+
+            <ItemsControl ItemsSource="{Binding ValidationMessages}" Margin="0,12,0,4">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding}" Foreground="{StaticResource WarningBrush}" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Text="{Binding StatusMessage}" Foreground="{StaticResource SuccessBrush}" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

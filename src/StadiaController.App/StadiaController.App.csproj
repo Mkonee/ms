@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>StadiaController.App</RootNamespace>
+    <AssemblyName>StadiaController.App</AssemblyName>
+    <PlatformTarget>x64</PlatformTarget>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\StadiaController.Core\StadiaController.Core.csproj" />
+    <ProjectReference Include="..\StadiaController.Mapping\StadiaController.Mapping.csproj" />
+    <ProjectReference Include="..\StadiaController.Input\StadiaController.Input.csproj" />
+    <ProjectReference Include="..\StadiaController.Output\StadiaController.Output.csproj" />
+    <ProjectReference Include="..\StadiaController.Services\StadiaController.Services.csproj" />
+    <ProjectReference Include="..\StadiaController.Infrastructure\StadiaController.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

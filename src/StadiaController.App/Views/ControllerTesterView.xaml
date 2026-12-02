@@ -1,0 +1,137 @@
+<UserControl x:Class="StadiaController.App.Views.ControllerTesterView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <TextBlock Text="Controller Tester" FontSize="24" FontWeight="SemiBold" />
+            <TextBlock Text="{Binding TransportLabel}" Style="{StaticResource MutedTextStyle}" Margin="0,4,0,16" />
+
+            <!-- Empty State -->
+            <Border Style="{StaticResource CardBorderStyle}"
+                    Visibility="{Binding IsDisconnectedEmptyState, Converter={StaticResource BoolToVis}}"
+                    Margin="0,0,0,16">
+                <StackPanel HorizontalAlignment="Center" Margin="24">
+                    <TextBlock Text="{Binding ControllerHeader}" FontSize="17" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                    <TextBlock Text="Plug in a Stadia Controller (USB/Bluetooth) or DualShock 4 (USB/Bluetooth) to inspect live hardware input."
+                               Style="{StaticResource MutedTextStyle}" Margin="0,8,0,0" />
+                </StackPanel>
+            </Border>
+
+            <!-- Physical Controller Visual Panel -->
+            <Border Style="{StaticResource CardBorderStyle}"
+                    Visibility="{Binding IsDisconnectedEmptyState, Converter={StaticResource InvBoolToVis}}"
+                    Margin="0,0,0,16">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,12">
+                        <TextBlock Text="{Binding ControllerHeader}" FontSize="16" FontWeight="SemiBold" />
+                        <TextBlock DockPanel.Dock="Right" Text="Stadia Layout"
+                                   Foreground="{StaticResource AccentBrush}"
+                                   Visibility="{Binding IsStadiaLayout, Converter={StaticResource BoolToVis}}" />
+                        <TextBlock DockPanel.Dock="Right" Text="DualShock 4 Layout"
+                                   Foreground="#60A5FA"
+                                   Visibility="{Binding IsDualShock4Layout, Converter={StaticResource BoolToVis}}" />
+                    </DockPanel>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Left Stick + D-Pad + LT -->
+                        <StackPanel Grid.Column="0" Margin="0,0,24,0">
+                            <TextBlock Text="Left Stick &amp; L2" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,6" />
+                            <ProgressBar Minimum="0" Maximum="1" Value="{Binding LeftTrigger}" Height="8" Width="88" Margin="0,0,0,8" />
+                            <Canvas Width="88" Height="88" Background="#0C0E14">
+                                <Ellipse Width="72" Height="72" Canvas.Left="8" Canvas.Top="8" Stroke="{StaticResource BorderSubtleBrush}" StrokeThickness="1.5" />
+                                <Ellipse Width="16" Height="16" Fill="{StaticResource AccentBrush}"
+                                         Canvas.Left="{Binding LeftStickX, Converter={StaticResource StickXOffset}}"
+                                         Canvas.Top="{Binding LeftStickY, Converter={StaticResource StickYOffset}}" />
+                            </Canvas>
+                            <TextBlock Text="{Binding LeftStickX, StringFormat='X: {0:F2}'}" FontFamily="Consolas" FontSize="11" Margin="0,4,0,0" />
+                            <TextBlock Text="{Binding LeftStickY, StringFormat='Y: {0:F2}'}" FontFamily="Consolas" FontSize="11" />
+                        </StackPanel>
+
+                        <!-- Center Buttons (Stadia vs DS4 distinct indicators) -->
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <WrapPanel Margin="0,0,0,10">
+                                <Border Background="{Binding BtnLb, Converter={StaticResource ActiveAccentBrush}}" CornerRadius="4" Padding="8,4" Margin="0,0,6,6"><TextBlock Text="L1 / LB" FontSize="11" /></Border>
+                                <Border Background="{Binding BtnRb, Converter={StaticResource ActiveAccentBrush}}" CornerRadius="4" Padding="8,4" Margin="0,0,6,6"><TextBlock Text="R1 / RB" FontSize="11" /></Border>
+                                <Border Background="{Binding BtnL3, Converter={StaticResource ActiveAccentBrush}}" CornerRadius="4" Padding="8,4" Margin="0,0,6,6"><TextBlock Text="L3" FontSize="11" /></Border>
+                                <Border Background="{Binding BtnR3, Converter={StaticResource ActiveAccentBrush}}" CornerRadius="4" Padding="8,4" Margin="0,0,6,6"><TextBlock Text="R3" FontSize="11" /></Border>
+                                <Border Background="{Binding BtnBack, Converter={StaticResource ActiveAccentBrush}}" CornerRadius="4" Padding="8,4" Margin="0,0,6,6"><TextBlock Text="Back/Share" FontSize="11" /></Border>
+                                <Border Background="{Binding BtnGuide, Converter={StaticResource ActiveAccentBrush}}" CornerRadius="4" Padding="8,4" Margin="0,0,6,6"><TextBlock Text="Guide" FontSize="11" /></Border>
+                                <Border Background="{Binding BtnStart, Converter={StaticResource ActiveAccentBrush}}" CornerRadius="4" Padding="8,4" Margin="0,0,6,6"><TextBlock Text="Start/Options" FontSize="11" /></Border>
+                            </WrapPanel>
+
+                            <!-- Stadia-specific buttons -->
+                            <WrapPanel Visibility="{Binding IsStadiaLayout, Converter={StaticResource BoolToVis}}" Margin="0,0,0,10">
+                                <Border Background="{Binding BtnAssistant, Converter={StaticResource ActiveAccentBrush}}" CornerRadius="4" Padding="8,4" Margin="0,0,6,6"><TextBlock Text="Assistant" FontSize="11" /></Border>
+                                <Border Background="{Binding BtnCapture, Converter={StaticResource ActiveAccentBrush}}" CornerRadius="4" Padding="8,4" Margin="0,0,6,6"><TextBlock Text="Capture" FontSize="11" /></Border>
+                            </WrapPanel>
+
+                            <!-- DualShock 4-specific Touchpad Click -->
+                            <WrapPanel Visibility="{Binding IsDualShock4Layout, Converter={StaticResource BoolToVis}}" Margin="0,0,0,10">
+                                <Border Background="{Binding BtnTouchpadClick, Converter={StaticResource ActiveAccentBrush}}" CornerRadius="4" Padding="8,4" Margin="0,0,6,6"><TextBlock Text="Touchpad Click" FontSize="11" /></Border>
+                            </WrapPanel>
+
+                            <!-- Face + Dpad -->
+                            <WrapPanel Margin="0,0,0,12">
+                                <Border Background="{Binding DpadUp, Converter={StaticResource ActiveAccentBrush}}" CornerRadius="4" Padding="8,4" Margin="0,0,6,6"><TextBlock Text="Up" FontSize="11" /></Border>
+                                <Border Background="{Binding DpadDown, Converter={StaticResource ActiveAccentBrush}}" CornerRadius="4" Padding="8,4" Margin="0,0,6,6"><TextBlock Text="Down" FontSize="11" /></Border>
+                                <Border Background="{Binding DpadLeft, Converter={StaticResource ActiveAccentBrush}}" CornerRadius="4" Padding="8,4" Margin="0,0,6,6"><TextBlock Text="Left" FontSize="11" /></Border>
+                                <Border Background="{Binding DpadRight, Converter={StaticResource ActiveAccentBrush}}" CornerRadius="4" Padding="8,4" Margin="0,0,6,6"><TextBlock Text="Right" FontSize="11" /></Border>
+                                <Border Background="{Binding BtnSouth, Converter={StaticResource ActiveAccentBrush}}" CornerRadius="4" Padding="8,4" Margin="0,0,6,6"><TextBlock Text="A / Cross" FontSize="11" /></Border>
+                                <Border Background="{Binding BtnEast, Converter={StaticResource ActiveAccentBrush}}" CornerRadius="4" Padding="8,4" Margin="0,0,6,6"><TextBlock Text="B / Circle" FontSize="11" /></Border>
+                                <Border Background="{Binding BtnWest, Converter={StaticResource ActiveAccentBrush}}" CornerRadius="4" Padding="8,4" Margin="0,0,6,6"><TextBlock Text="X / Square" FontSize="11" /></Border>
+                                <Border Background="{Binding BtnNorth, Converter={StaticResource ActiveAccentBrush}}" CornerRadius="4" Padding="8,4" Margin="0,0,6,6"><TextBlock Text="Y / Triangle" FontSize="11" /></Border>
+                            </WrapPanel>
+
+                            <TextBlock Text="{Binding BatteryText, StringFormat='Battery: {0}'}" FontSize="12" />
+                            <TextBlock Text="{Binding MotionText, StringFormat='Motion: {0}'}" FontSize="12" Margin="0,2,0,0" />
+                            <TextBlock Text="{Binding TouchpadText, StringFormat='Touchpad: {0}'}" FontSize="12" Margin="0,2,0,0" />
+                        </StackPanel>
+
+                        <!-- Right Stick + RT -->
+                        <StackPanel Grid.Column="2" Margin="24,0,0,0">
+                            <TextBlock Text="Right Stick &amp; R2" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,6" />
+                            <ProgressBar Minimum="0" Maximum="1" Value="{Binding RightTrigger}" Height="8" Width="88" Margin="0,0,0,8" />
+                            <Canvas Width="88" Height="88" Background="#0C0E14">
+                                <Ellipse Width="72" Height="72" Canvas.Left="8" Canvas.Top="8" Stroke="{StaticResource BorderSubtleBrush}" StrokeThickness="1.5" />
+                                <Ellipse Width="16" Height="16" Fill="{StaticResource AccentBrush}"
+                                         Canvas.Left="{Binding RightStickX, Converter={StaticResource StickXOffset}}"
+                                         Canvas.Top="{Binding RightStickY, Converter={StaticResource StickYOffset}}" />
+                            </Canvas>
+                            <TextBlock Text="{Binding RightStickX, StringFormat='X: {0:F2}'}" FontFamily="Consolas" FontSize="11" Margin="0,4,0,0" />
+                            <TextBlock Text="{Binding RightStickY, StringFormat='Y: {0:F2}'}" FontFamily="Consolas" FontSize="11" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Separate Virtual Output State View -->
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel>
+                    <TextBlock Text="{Binding VirtualTargetLabel, StringFormat='Virtual Output State — {0}'}" Style="{StaticResource SectionTitleStyle}" />
+                    <TextBlock Text="{Binding CapabilityNotes}" Style="{StaticResource MutedTextStyle}" TextWrapping="Wrap" Margin="0,0,0,10" />
+                    <TextBlock Text="{Binding VirtualButtonsText, StringFormat='Mapped Buttons: {0}'}" FontFamily="Consolas" FontSize="12" />
+                    <TextBlock FontFamily="Consolas" FontSize="12" Margin="0,4,0,0">
+                        <Run Text="Left Stick: (" />
+                        <Run Text="{Binding VirtualLeftStickX, StringFormat=F2}" />
+                        <Run Text=", " />
+                        <Run Text="{Binding VirtualLeftStickY, StringFormat=F2}" />
+                        <Run Text=") | Right Stick: (" />
+                        <Run Text="{Binding VirtualRightStickX, StringFormat=F2}" />
+                        <Run Text=", " />
+                        <Run Text="{Binding VirtualRightStickY, StringFormat=F2}" />
+                        <Run Text=") | Triggers: " />
+                        <Run Text="{Binding VirtualLeftTrigger, StringFormat=F2}" />
+                        <Run Text=" / " />
+                        <Run Text="{Binding VirtualRightTrigger, StringFormat=F2}" />
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

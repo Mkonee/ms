@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "default_ds4",
+  "name": "Default DualShock 4 Mapping",
+  "description": "Maps physical input to a virtual DualShock 4 target (unsupported touchpad/motion fields stay neutral).",
+  "targetOutput": "DualShock4",
+  "buttonMappings": {
+    "South": "South",
+    "East": "East",
+    "West": "West",
+    "North": "North",
+    "LeftShoulder": "LeftShoulder",
+    "RightShoulder": "RightShoulder",
+    "LeftThumb": "LeftThumb",
+    "RightThumb": "RightThumb",
+    "Back": "Back",
+    "Start": "Start",
+    "Guide": "Guide",
+    "DpadUp": "DpadUp",
+    "DpadDown": "DpadDown",
+    "DpadLeft": "DpadLeft",
+    "DpadRight": "DpadRight",
+    "TouchpadClick": "TouchpadClick"
+  },
+  "leftStick": {
+    "deadZoneShape": "Radial",
+    "innerDeadZone": 0.08,
+    "outerDeadZone": 0.98,
+    "antiDeadZone": 0.0,
+    "sensitivity": 1.0,
+    "curve": "Linear",
+    "invertX": false,
+    "invertY": false
+  },
+  "rightStick": {
+    "deadZoneShape": "Radial",
+    "innerDeadZone": 0.08,
+    "outerDeadZone": 0.98,
+    "antiDeadZone": 0.0,
+    "sensitivity": 1.0,
+    "curve": "Linear",
+    "invertX": false,
+    "invertY": false
+  },
+  "leftTrigger": {
+    "deadZone": 0.02,
+    "maxThreshold": 1.0,
+    "sensitivity": 1.0,
+    "curve": "Linear",
+    "hairTrigger": false
+  },
+  "rightTrigger": {
+    "deadZone": 0.02,
+    "maxThreshold": 1.0,
+    "sensitivity": 1.0,
+    "curve": "Linear",
+    "hairTrigger": false
+  },
+  "specialBindings": []
+}

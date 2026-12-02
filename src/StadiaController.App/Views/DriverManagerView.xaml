@@ -1,0 +1,85 @@
+<UserControl x:Class="StadiaController.App.Views.DriverManagerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <DockPanel Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="Driver Manager &amp; HidHide" FontSize="24" FontWeight="SemiBold" />
+                    <TextBlock Text="Inspect ViGEmBus availability, run virtual target probes, and manage opt-in HidHide cloaking."
+                               Style="{StaticResource MutedTextStyle}" Margin="0,4,0,0" />
+                </StackPanel>
+                <Button DockPanel.Dock="Right" Content="Refresh" VerticalAlignment="Center" Command="{Binding RefreshAllCommand}" />
+            </DockPanel>
+
+            <!-- ViGEmBus Section -->
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="Virtual Controller Driver (ViGEmBus)" Style="{StaticResource SectionTitleStyle}" />
+                    <TextBlock Text="{Binding DriverStateText, StringFormat='Availability: {0}'}" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding DriverVersionText, StringFormat='ViGEmClient.dll Version: {0}'}" Style="{StaticResource MutedTextStyle}" Margin="0,2,0,0" />
+                    <TextBlock Text="{Binding ServiceStatusText, StringFormat='Service Status: {0}'}" Style="{StaticResource MutedTextStyle}" Margin="0,2,0,0" />
+                    <TextBlock Text="{Binding TargetCreationText, StringFormat='Virtual Target Creation: {0}'}" Style="{StaticResource MutedTextStyle}" Margin="0,2,0,6" />
+                    <TextBlock Text="{Binding DriverMessage}" TextWrapping="Wrap" Margin="0,0,0,10" />
+
+                    <ItemsControl ItemsSource="{Binding DriverWarnings}" Margin="0,0,0,10">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding}" Foreground="{StaticResource WarningBrush}" TextWrapping="Wrap" Margin="0,0,0,4" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Probe Virtual Target Creation" Command="{Binding ProbeVirtualTargetCommand}" Margin="0,0,8,0" />
+                        <Button Content="Open Official Manual Guidance" Command="{Binding OpenDriverGuidanceCommand}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- HidHide Section -->
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="Optional HidHide Double-Input Prevention" Style="{StaticResource SectionTitleStyle}" />
+                    <TextBlock Text="{Binding HidHideStateText, StringFormat='HidHide Status: {0}'}" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding HidHideMessage}" TextWrapping="Wrap" Margin="0,4,0,10" />
+
+                    <ItemsControl ItemsSource="{Binding HidHideWarnings}" Margin="0,0,0,10">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding}" Foreground="{StaticResource WarningBrush}" TextWrapping="Wrap" Margin="0,0,0,4" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <TextBlock Text="Select Physical Controller to Hide / Unhide:" Style="{StaticResource MutedTextStyle}" />
+                    <ComboBox ItemsSource="{Binding PhysicalDevices}"
+                              SelectedItem="{Binding SelectedPhysicalDevice}"
+                              DisplayMemberPath="ProductName"
+                              Margin="0,4,0,10" />
+
+                    <CheckBox Content="I understand HidHide hides the selected physical controller from other apps until unhidden."
+                              IsChecked="{Binding UserConfirmedHidHideConsent}"
+                              Margin="0,0,0,10" />
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <Button Content="Hide Selected Device" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding HideSelectedDeviceCommand}" Margin="0,0,8,0" />
+                        <Button Content="Unhide Selected" Command="{Binding UnhideSelectedDeviceCommand}" Margin="0,0,8,0" />
+                        <Button Content="Unhide All (Undo)" Command="{Binding UnhideAllCommand}" />
+                    </StackPanel>
+
+                    <TextBlock Text="Currently Hidden Instance IDs:" Style="{StaticResource MutedTextStyle}" />
+                    <ItemsControl ItemsSource="{Binding HiddenDeviceIds}" Margin="0,4,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding}" FontFamily="Consolas" FontSize="11.5" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="{Binding ActionStatusMessage}" Foreground="{StaticResource AccentBrush}" TextWrapping="Wrap" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

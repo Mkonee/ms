@@ -1,0 +1,81 @@
+<UserControl x:Class="StadiaController.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <DockPanel Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="Settings" FontSize="24" FontWeight="SemiBold" />
+                    <TextBlock Text="Configure startup behavior, physical input policy, virtual output target, and storage."
+                               Style="{StaticResource MutedTextStyle}" Margin="0,4,0,0" />
+                </StackPanel>
+                <Button DockPanel.Dock="Right"
+                        Content="Save &amp; Apply"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        VerticalAlignment="Center"
+                        Command="{Binding SaveSettingsCommand}" />
+            </DockPanel>
+
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="Startup &amp; Behavior" Style="{StaticResource SectionTitleStyle}" />
+                    <CheckBox Content="Auto-start controller bridge on launch" IsChecked="{Binding AutoStartBridgeOnLaunch}" Margin="0,0,0,8" />
+                    <CheckBox Content="Launch on Windows startup (preference)" IsChecked="{Binding LaunchOnWindowsStartup}" Margin="0,0,0,8" />
+                    <CheckBox Content="Minimize to tray on window close" IsChecked="{Binding MinimizeToTrayOnClose}" Margin="0,0,0,8" />
+                    <CheckBox Content="Enable vibration / force-feedback forwarding" IsChecked="{Binding EnableVibration}" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="Input &amp; Virtual Output" Style="{StaticResource SectionTitleStyle}" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="220" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Input Selection Mode" VerticalAlignment="Center" Margin="0,0,0,10" />
+                        <ComboBox Grid.Row="0" Grid.Column="1" ItemsSource="{Binding SelectionModes}" SelectedItem="{Binding InputSelectionMode}" Margin="0,0,0,10" />
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Manual Device Selection" VerticalAlignment="Center" Margin="0,0,0,10" />
+                        <ComboBox Grid.Row="1" Grid.Column="1"
+                                  ItemsSource="{Binding DiscoveredDevices}"
+                                  DisplayMemberPath="ProductName"
+                                  SelectedValuePath="DeviceId"
+                                  SelectedValue="{Binding PreferredDeviceId}"
+                                  Margin="0,0,0,10" />
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Preferred Virtual Output" VerticalAlignment="Center" Margin="0,0,0,10" />
+                        <ComboBox Grid.Row="2" Grid.Column="1" ItemsSource="{Binding OutputTypes}" SelectedItem="{Binding PreferredOutputType}" Margin="0,0,0,10" />
+
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Discovery Poll Interval (ms)" VerticalAlignment="Center" Margin="0,0,0,10" />
+                        <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding DevicePollIntervalMs}" Margin="0,0,0,10" />
+
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Minimum Log Level" VerticalAlignment="Center" />
+                        <ComboBox Grid.Row="4" Grid.Column="1" ItemsSource="{Binding LogLevels}" SelectedItem="{Binding MinimumLogLevel}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="Profile Storage Path" Style="{StaticResource SectionTitleStyle}" />
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Content="Browse..." Margin="8,0,0,0" Command="{Binding BrowseProfileDirectoryCommand}" />
+                        <TextBox Text="{Binding ProfileStoragePath}" />
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="{Binding StatusMessage}" Foreground="{StaticResource SuccessBrush}" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

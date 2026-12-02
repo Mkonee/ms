@@ -1,0 +1,5 @@
+{
+  "name": "Stadia Controller",
+  "description": "Use a Google Stadia Controller as an Xbox 360 controller with HID-to-XUSB report mapping, vibration feedback, and Assistant/Capture command bindings.",
+  "requestFramePermissions": []
+}

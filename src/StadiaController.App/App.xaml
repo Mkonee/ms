@@ -1,0 +1,43 @@
+<Application x:Class="StadiaController.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:StadiaController.App.ViewModels"
+             xmlns:views="clr-namespace:StadiaController.App.Views"
+             xmlns:conv="clr-namespace:StadiaController.App.Converters">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes/DarkTheme.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <conv:BoolToVisibilityConverter x:Key="BoolToVis" />
+            <conv:BoolToVisibilityConverter x:Key="InvBoolToVis" Invert="True" />
+            <conv:InverseBoolConverter x:Key="InvBool" />
+            <conv:BoolToAccentBrushConverter x:Key="ActiveAccentBrush" />
+            <conv:StickOffsetConverter x:Key="StickXOffset" Center="36" Radius="26" Invert="False" />
+            <conv:StickOffsetConverter x:Key="StickYOffset" Center="36" Radius="26" Invert="True" />
+
+            <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+                <views:DashboardView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:ControllerTesterViewModel}">
+                <views:ControllerTesterView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:MappingViewModel}">
+                <views:MappingView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:ProfilesViewModel}">
+                <views:ProfilesView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+                <views:SettingsView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:DriverManagerViewModel}">
+                <views:DriverManagerView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:DiagnosticsViewModel}">
+                <views:DiagnosticsView />
+            </DataTemplate>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

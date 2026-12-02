@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>StadiaController.Tests</RootNamespace>
+    <AssemblyName>StadiaController.Tests</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.13.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.0.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\StadiaController.Core\StadiaController.Core.csproj" />
+    <ProjectReference Include="..\..\src\StadiaController.Mapping\StadiaController.Mapping.csproj" />
+    <ProjectReference Include="..\..\src\StadiaController.Input\StadiaController.Input.csproj" />
+    <ProjectReference Include="..\..\src\StadiaController.Output\StadiaController.Output.csproj" />
+    <ProjectReference Include="..\..\src\StadiaController.Services\StadiaController.Services.csproj" />
+    <ProjectReference Include="..\..\src\StadiaController.Infrastructure\StadiaController.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>
